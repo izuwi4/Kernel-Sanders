@@ -7,14 +7,15 @@
 
 require('dotenv').config();//loads in the enviornment variable(s)
 const { Client, IntentsBitField, Collection } = require("discord.js");//loads in the library for discord
-const fs = require('fs'); //node's file system library
+const fs = require('fs'); //node's file system library 
 const path = require('path'); //node's library fo directories (paths)
 const ENUMN = {
 	EPHEMIRAL: 64 //only visible to user
 }
 //create a client object for the bot
 const client = new Client({ 
-    intents: [//list of permissions
+    intents: [//list of intents 
+        /*an intent is different from a permission. it can be thought of as intents are what the bot can see where as permissoins is what the */
         IntentsBitField.Flags.Guilds, //manage the server itself
         IntentsBitField.Flags.GuildMembers,//manage guild members
         IntentsBitField.Flags.GuildMessages, //send messages
@@ -70,7 +71,7 @@ client.on('interactionCreate', async interaction => {
             try {
                 await command.execute(interaction); //attempts to execute the interaction
             } catch (error) { //if it did not execute correctly
-                console.error(`\n\n\n\n\nerror\n\n\n\n\n`);//log the error
+                console.log(error);//log the error
 
                 //reply to the message telling the user there was an error
                 await interaction.reply({ content: 'There was an error executing this command!', flags: ENUMN.EPHEMIRAL });

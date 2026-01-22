@@ -1,11 +1,11 @@
 //TODO make the replies only last 5 seconds
-const { Role, roleMention } = require('discord.js')
 const { SlashCommandBuilder} = require('discord.js')
+const settings = require('../settings.js');
 const ENUMN = {
 	EPHEMIRAL: 64 //only visible to user
 }
 module.exports = {
-    data: new SlashCommandBuilder()
+    data: new SlashCommandBuilder() 
         .setName('assign_nickname') //name of the command
         .setDescription('this is required to access the rest of the server')//descrption displayed
         .addStringOption(option =>//input
@@ -15,18 +15,14 @@ module.exports = {
     
     async execute(interaction) {//what is actually going ot be done
 		const nickname = interaction.options.getString('nickname')//get the received string
-
-		//fetches a role object with the given id for the default role from the guilds cache
-		roleToApply = await interaction.guild.roles.fetch(process.env.STANDARD_ROLE) 
-			if (roleToApply.name != undefined){//if the standard role id is valid
+		
+		//fetches a role object with the given id from the settings for the default role from the guilds cache
+		roleToApply = await interaction.guild.roles.fetch(settings.STANDARD_ROLE) 
+			if (roleToApply != null){//if the standard role id is valid
 			response = ''//what will be returned at the end
-			roleToAssign=process.env.STANDARD_ROLE//the role to assign from the env
-			successfullyExecuted = true //track if both tries succeeded
-				
+			successfullyExecuted = true // keeps track if anything went wrong
 			try {
 				await interaction.member.setNickname(nickname) //set the nickname to the given string				
-
-				roleToApply = await interaction.guild.roles.fetch(process.env.STANDARD_ROLE) //retreive the role as an object via the id from the guild
 				await interaction.member.roles.add(roleToApply)//add the default role to them
 			} catch (error) { //if the name and role could not be changed
 				console.error(error) //log the error
@@ -38,11 +34,12 @@ module.exports = {
 				response = 'success'
 			}
 		} else{ //if the standard role env variable is not a valid role id in the server
-			response = 'no such role exists'
+			response = 'no such role exists' + settings.STANDARD_ROLE
 		}
 		await interaction.reply({ //finallyy reply to the initial slash command
 			content: response,//what will be said
 			flags: ENUMN.EPHEMIRAL //will only be visible to the user
+			
 		})		
 	}
 }

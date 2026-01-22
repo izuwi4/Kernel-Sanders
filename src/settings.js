@@ -1,0 +1,3 @@
+module.exports={
+    STANDARD_ROLE: '1457811814787186781'
+}
